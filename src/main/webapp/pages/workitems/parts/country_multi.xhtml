@@ -1,0 +1,16 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets"
+	xmlns:f="jakarta.faces.core" xmlns:c="jakarta.tags.core"
+	xmlns:h="jakarta.faces.html" xmlns:i="jakarta.faces.composite/imixs">
+
+	<ui:fragment rendered="#{!readonly}">
+		<h:selectManyListbox style="height:5em;" required="#{required?validationController.required:false}"
+			value="#{workitem.itemListArray[item.name]}">
+			<f:selectItem itemLabel=""></f:selectItem>
+			<f:selectItems itemDisabled="#{readonly}" value="#{countryController.getCountriesSelectItems()}">
+			</f:selectItems>
+		</h:selectManyListbox>
+	</ui:fragment>
+	<ui:fragment rendered="#{readonly}">
+		<h:outputText value="#{countryController.getCountryNames(workitem.itemList[item.name])}"></h:outputText>
+	</ui:fragment>
+</ui:composition>
